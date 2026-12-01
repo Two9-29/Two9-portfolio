@@ -35,9 +35,10 @@
       background: rgba(9, 9, 11, 0.85);
     }
 
+    /* ===== STACKED CARDS (more aggressive) ===== */
     .stack-container {
       position: relative;
-      height: 400vh;
+      height: 420vh;
     }
 
     .stack-sticky {
@@ -99,14 +100,31 @@
       .stack-card { padding: 2rem; }
     }
 
+    /* ===== SUPER AGGRESSIVE ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(160px) scale(0.85);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.from-top {
+      transform: translateY(-160px) scale(0.85);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* TV - even more aggressive */
     .tv-wrapper {
       opacity: 0;
-      transform: translateY(120px) scale(0.9);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(180px) scale(0.82);
+      transition: all 1.1s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .tv-wrapper.from-top {
-      transform: translateY(-120px) scale(0.9);
+      transform: translateY(-180px) scale(0.82);
     }
 
     .tv-wrapper.visible {
@@ -286,7 +304,7 @@
   <!-- About -->
   <section id="about" class="py-24 sm:py-32 border-t border-white/5">
     <div class="max-w-5xl mx-auto px-5">
-      <div class="grid md:grid-cols-5 gap-12 items-start">
+      <div class="grid md:grid-cols-5 gap-12 items-start reveal" id="aboutContent">
         <div class="md:col-span-2">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-8">About</h2>
           <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 flex items-center justify-center text-2xl font-display font-bold text-white">T9</div>
@@ -302,7 +320,7 @@
 
   <!-- Contact -->
   <section id="contact" class="py-24 sm:py-32 border-t border-white/5">
-    <div class="max-w-5xl mx-auto px-5 text-center">
+    <div class="max-w-5xl mx-auto px-5 text-center reveal" id="contactContent">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-5">Let’s build something</h2>
       <p class="text-zinc-400 mb-10 max-w-md mx-auto">Have a project in mind or just want to say hi?</p>
       <a href="mailto:hello@two9.dev" class="inline-flex px-8 py-4 bg-white text-dark font-semibold rounded-full hover:bg-zinc-200 transition">hello@two9.dev</a>
@@ -319,13 +337,14 @@
   </footer>
 
   <script>
+    // Mobile menu
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
+    // RGB Glow
     const cards = document.querySelectorAll('.stack-card');
-
     cards.forEach(card => {
       card.addEventListener('click', () => {
         cards.forEach(c => c.classList.remove('rgb-active'));
@@ -333,6 +352,7 @@
       });
     });
 
+    // Stacked Cards (more aggressive movement)
     const container = document.getElementById('stackContainer');
     const totalCards = cards.length;
     let currentFront = 0;
@@ -353,15 +373,17 @@
         let p = Math.min(Math.max(cardProgress, -1), 1);
 
         if (p <= 0) {
-          const translateY = p * 80;
-          const scale = 1 + p * 0.05;
-          card.style.transform = `translateY(${translateY}px) scale(${Math.max(scale, 0.9)})`;
-          card.style.opacity = Math.max(1 + p * 0.3, 0.4);
+          // Coming up - more aggressive
+          const translateY = p * 140;
+          const scale = 1 + p * 0.08;
+          card.style.transform = `translateY(${translateY}px) scale(${Math.max(scale, 0.88)})`;
+          card.style.opacity = Math.max(1 + p * 0.4, 0.35);
         } else {
-          const translateY = -p * 40;
-          const scale = 1 - p * 0.08;
+          // Going away - more aggressive
+          const translateY = -p * 70;
+          const scale = 1 - p * 0.12;
           card.style.transform = `translateY(${translateY}px) scale(${scale})`;
-          card.style.opacity = Math.max(1 - p * 0.4, 0.3);
+          card.style.opacity = Math.max(1 - p * 0.5, 0.25);
         }
         card.style.zIndex = totalCards - i;
       });
@@ -371,34 +393,43 @@
     window.addEventListener('resize', updateStack);
     updateStack();
 
-    const tvWrapper = document.getElementById('tvWrapper');
+    // Super aggressive reveal for About + Contact + TV
     let lastScrollY = window.scrollY;
 
-    const tvObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const scrollingDown = window.scrollY > lastScrollY;
+    function createAggressiveObserver(element) {
+      return new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const scrollingDown = window.scrollY > lastScrollY;
 
-        if (entry.isIntersecting) {
-          if (scrollingDown) {
-            tvWrapper.classList.remove('from-top');
+          if (entry.isIntersecting) {
+            if (scrollingDown) {
+              element.classList.remove('from-top');
+            } else {
+              element.classList.add('from-top');
+            }
+            void element.offsetWidth;
+            element.classList.add('visible');
           } else {
-            tvWrapper.classList.add('from-top');
+            element.classList.remove('visible');
+            if (scrollingDown) {
+              element.classList.remove('from-top');
+            } else {
+              element.classList.add('from-top');
+            }
           }
-          void tvWrapper.offsetWidth;
-          tvWrapper.classList.add('visible');
-        } else {
-          tvWrapper.classList.remove('visible');
-          if (scrollingDown) {
-            tvWrapper.classList.remove('from-top');
-          } else {
-            tvWrapper.classList.add('from-top');
-          }
-        }
-        lastScrollY = window.scrollY;
-      });
-    }, { threshold: 0.2 });
+          lastScrollY = window.scrollY;
+        });
+      }, { threshold: 0.15 });
+    }
 
-    tvObserver.observe(tvWrapper);
+    // Apply to elements
+    const tvWrapper = document.getElementById('tvWrapper');
+    const aboutContent = document.getElementById('aboutContent');
+    const contactContent = document.getElementById('contactContent');
+
+    createAggressiveObserver(tvWrapper).observe(tvWrapper);
+    createAggressiveObserver(aboutContent).observe(aboutContent);
+    createAggressiveObserver(contactContent).observe(contactContent);
 
     window.addEventListener('scroll', () => {
       lastScrollY = window.scrollY;
@@ -406,4 +437,3 @@
   </script>
 </body>
 </html>
-
