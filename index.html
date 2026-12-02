@@ -30,7 +30,6 @@
       background: rgba(9, 9, 11, 0.85);
     }
 
-    /* Hero Animation */
     .hero-video {
       position: absolute;
       inset: 0;
@@ -38,26 +37,42 @@
       height: 100%;
       object-fit: cover;
       opacity: 0;
-      transition: opacity 1.2s ease;
+      transition: opacity 1.3s ease;
     }
     .hero-video.visible {
-      opacity: 0.7;
+      opacity: 0.65;
     }
 
     .hero-intro {
       opacity: 0;
-      transform: translateY(40px);
-      transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(50px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .hero-intro.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
+    .social-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+    .social-btn:hover {
+      background: rgba(255,255,255,0.16);
+      transform: translateY(-3px);
+    }
+
     /* Stacked Cards */
     .stack-container {
       position: relative;
-      height: 320vh;
+      height: 340vh;
     }
     .stack-sticky {
       position: sticky;
@@ -71,7 +86,7 @@
       position: relative;
       width: 100%;
       max-width: 400px;
-      height: 480px;
+      height: 500px;
     }
     .stack-card {
       position: absolute;
@@ -84,14 +99,13 @@
       flex-direction: column;
       text-decoration: none;
       color: inherit;
-      transition: 0.3s;
     }
     .stack-card.rgb-active {
       border: 2px solid transparent;
       background: 
         linear-gradient(#111113, #111113) padding-box,
         linear-gradient(var(--rgb-angle, 0deg), #ff006e, #8338ec, #3a86ff, #06d6a0, #ffbe0b, #ff006e) border-box;
-      box-shadow: 0 0 30px rgba(255,0,110,0.4);
+      box-shadow: 0 0 35px rgba(255, 0, 110, 0.45);
       animation: rgbRotate 3s linear infinite;
     }
     @keyframes rgbRotate {
@@ -103,31 +117,14 @@
       inherits: false;
     }
 
-    /* Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(80px);
+      transform: translateY(70px);
       transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    .social-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.3s;
-    }
-    .social-btn:hover {
-      background: rgba(255,255,255,0.15);
-      transform: translateY(-2px);
     }
   </style>
 </head>
@@ -157,29 +154,40 @@
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="relative min-h-screen flex flex-col pt-24 pb-12 overflow-hidden">
+  <!-- HERO - FIXED POSITIONING -->
+  <section class="relative h-screen overflow-hidden">
     
-    <!-- Background video (will show when you upload animation.mp4) -->
+    <!-- Background Animation -->
     <video id="heroVideo" class="hero-video" src="animation.mp4" muted loop playsinline></video>
 
-    <div class="relative z-10 max-w-5xl mx-auto px-5 w-full flex-1 flex flex-col justify-between">
+    <div class="relative z-10 h-full max-w-5xl mx-auto px-5 flex flex-col">
       
-      <!-- Buttons at top -->
-      <div class="flex flex-wrap gap-4 pt-4">
+      <!-- Buttons - near top -->
+      <div class="pt-28 flex flex-wrap gap-4">
         <a href="#work" class="px-7 py-3.5 bg-white text-black font-semibold rounded-full">View Work</a>
         <a href="#contact" class="px-7 py-3.5 border border-white/25 rounded-full hover:border-white transition">Get in touch</a>
       </div>
 
-      <!-- Introduction (lower middle) -->
-      <div class="hero-intro pb-16" id="heroIntro">
+      <!-- Spacer to push intro to lower-middle -->
+      <div class="flex-1"></div>
+
+      <!-- Introduction - Lower Middle -->
+      <div class="hero-intro pb-32" id="heroIntro">
         <h1 class="font-display text-5xl sm:text-6xl font-bold text-white mb-6">TWO9</h1>
+        
         <div class="flex items-center gap-4">
+          <!-- X -->
           <a href="https://x.com/yourusername" target="_blank" class="social-btn">
-            <svg class="w-5 h-5 fill-white" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <svg class="w-5 h-5 fill-white" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
           </a>
+
+          <!-- Telegram -->
           <a href="https://t.me/yourusername" target="_blank" class="social-btn">
-            <svg class="w-5 h-5 fill-white" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            <svg class="w-5 h-5 fill-white" viewBox="0 0 24 24">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
           </a>
         </div>
       </div>
@@ -187,15 +195,15 @@
   </section>
 
   <!-- WORK -->
-  <section id="work" class="pt-10">
-    <div class="max-w-5xl mx-auto px-5 mb-8">
+  <section id="work" class="pt-16">
+    <div class="max-w-5xl mx-auto px-5 mb-10">
       <h2 class="font-display text-3xl font-bold text-white mb-2">Selected Work</h2>
-      <p class="text-zinc-500 text-sm">Scroll to stack • Tap for RGB</p>
+      <p class="text-zinc-500 text-sm">Scroll to stack • Tap for RGB glow</p>
     </div>
 
     <div class="stack-container" id="stackContainer">
       <div class="stack-sticky">
-        <div class="stack-cards" id="stackCards">
+        <div class="stack-cards">
 
           <a href="https://x.com/yourusername/status/1" target="_blank" class="stack-card" data-index="0">
             <div class="aspect-video bg-zinc-900 rounded-xl mb-4 flex items-center justify-center text-zinc-600 text-sm overflow-hidden">
@@ -216,7 +224,7 @@
               <span>card2.jpg</span>
             </div>
             <h3 class="text-xl font-semibold text-white mb-2">Project Two</h3>
-            <p class="text-zinc-400 text-sm mb-4 flex-1">Full-stack platform with real-time features.</p>
+            <p class="text-zinc-400 text-sm mb-4 flex-1">Full-stack platform.</p>
             <div class="flex gap-2 text-xs">
               <span class="px-2.5 py-1 bg-white/5 rounded-full">TypeScript</span>
               <span class="px-2.5 py-1 bg-white/5 rounded-full">Node</span>
@@ -229,7 +237,7 @@
               <span>card3.jpg</span>
             </div>
             <h3 class="text-xl font-semibold text-white mb-2">Project Three</h3>
-            <p class="text-zinc-400 text-sm mb-4 flex-1">Experimental interface with motion.</p>
+            <p class="text-zinc-400 text-sm mb-4 flex-1">Experimental motion interface.</p>
             <div class="flex gap-2 text-xs">
               <span class="px-2.5 py-1 bg-white/5 rounded-full">Three.js</span>
             </div>
@@ -297,12 +305,12 @@
       if (revealed) return;
       revealed = true;
       heroVideo.classList.add('visible');
-      heroVideo.play().catch(()=>{});
+      heroVideo.play().catch(() => {});
       heroIntro.classList.add('visible');
     }
 
-    // Reveal after short delay or on interaction
-    setTimeout(revealHero, 800);
+    // Auto reveal after 0.6s + also on click/scroll
+    setTimeout(revealHero, 600);
     document.addEventListener('click', revealHero, { once: true });
     window.addEventListener('scroll', () => {
       if (window.scrollY > 5) revealHero();
@@ -328,11 +336,11 @@
         const p = Math.min(Math.max(progress * (total - 1) - i, -1), 1);
         
         if (p <= 0) {
-          card.style.transform = `translateY(${p * 100}px) scale(${1 + p * 0.05})`;
-          card.style.opacity = Math.max(0.4, 1 + p * 0.3);
+          card.style.transform = `translateY(${p * 110}px) scale(${1 + p * 0.06})`;
+          card.style.opacity = Math.max(0.35, 1 + p * 0.35);
         } else {
-          card.style.transform = `translateY(${-p * 50}px) scale(${1 - p * 0.08})`;
-          card.style.opacity = Math.max(0.3, 1 - p * 0.4);
+          card.style.transform = `translateY(${-p * 55}px) scale(${1 - p * 0.09})`;
+          card.style.opacity = Math.max(0.25, 1 - p * 0.45);
         }
         card.style.zIndex = total - i;
       });
@@ -341,14 +349,12 @@
     window.addEventListener('scroll', updateStack, { passive: true });
     updateStack();
 
-    // Simple reveal for About & Contact
+    // Reveal About & Contact
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
       });
-    }, { threshold: 0.2 });
+    }, { threshold: 0.15 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
