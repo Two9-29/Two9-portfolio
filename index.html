@@ -297,15 +297,25 @@
     // Hero reveal
     const heroVideo = document.getElementById('heroVideo');
     const heroContent = document.getElementById('heroContent');
-    heroVideo.addEventListener('error', () => console.error('Video failed to load:', heroVideo.error, heroVideo.currentSrc));
     let revealed = false;
+
+    heroVideo.muted = true;
+    heroVideo.load();
+
+    heroVideo.addEventListener('error', () => {
+      console.error('Video failed to load:', heroVideo.error, heroVideo.currentSrc);
+    });
+
+    heroVideo.addEventListener('canplay', () => {
+      console.log('Video ready to play:', heroVideo.currentSrc);
+    });
 
     function revealHero() {
       if (revealed) return;
       revealed = true;
 
       heroVideo.classList.add('visible');
-      heroVideo.play().catch(() => {});
+      heroVideo.play().catch(err => console.error('Play blocked or failed:', err));
       heroContent.classList.add('visible');
     }
 
