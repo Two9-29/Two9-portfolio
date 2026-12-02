@@ -158,7 +158,9 @@
   <section class="relative h-screen overflow-hidden">
     
     <!-- Background Animation (hidden until interaction) -->
-    <video id="heroVideo" class="hero-video" src="animation.mp4" muted loop playsinline></video>
+    <video id="heroVideo" class="hero-video" muted loop playsinline preload="auto">
+      <source src="animation.mp4" type="video/mp4">
+    </video>
 
     <!-- Content that appears after click/scroll -->
     <div class="relative z-10 h-full max-w-5xl mx-auto px-5 flex flex-col justify-end pb-28">
@@ -295,6 +297,7 @@
     // Hero reveal
     const heroVideo = document.getElementById('heroVideo');
     const heroContent = document.getElementById('heroContent');
+    heroVideo.addEventListener('error', () => console.error('Video failed to load:', heroVideo.error, heroVideo.currentSrc));
     let revealed = false;
 
     function revealHero() {
