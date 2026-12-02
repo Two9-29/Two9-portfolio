@@ -35,10 +35,57 @@
       background: rgba(9, 9, 11, 0.85);
     }
 
-    /* ===== STACKED CARDS (more aggressive) ===== */
+    /* ===== HERO ANIMATION ===== */
+    .hero-animation {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .hero-animation.visible {
+      opacity: 1;
+    }
+
+    .hero-content {
+      opacity: 0;
+      transform: translateY(80px) scale(0.9);
+      transition: all 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .hero-content.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all 0.3s;
+    }
+
+    .social-btn:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.3);
+      transform: translateY(-3px);
+    }
+
+    /* ===== STACKED CARDS ===== */
     .stack-container {
       position: relative;
-      height: 420vh;
+      height: 380vh;
     }
 
     .stack-sticky {
@@ -71,6 +118,8 @@
       transition: border-color 0.3s, box-shadow 0.3s;
       will-change: transform, opacity;
       -webkit-tap-highlight-color: transparent;
+      text-decoration: none;
+      color: inherit;
     }
 
     .stack-card.rgb-active {
@@ -100,7 +149,7 @@
       .stack-card { padding: 2rem; }
     }
 
-    /* ===== SUPER AGGRESSIVE ANIMATIONS ===== */
+    /* ===== AGGRESSIVE REVEAL ===== */
     .reveal {
       opacity: 0;
       transform: translateY(160px) scale(0.85);
@@ -116,7 +165,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* TV - even more aggressive */
     .tv-wrapper {
       opacity: 0;
       transform: translateY(180px) scale(0.82);
@@ -206,25 +254,55 @@
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="min-h-screen flex items-center pt-20">
-    <div class="max-w-5xl mx-auto px-5 w-full">
-      <p class="text-white font-medium mb-3 text-sm">Hey, I’m</p>
-      <h1 class="font-display text-5xl sm:text-7xl font-bold text-white mb-6">TWO9</h1>
-      <p class="text-lg sm:text-2xl text-zinc-400 max-w-xl leading-relaxed mb-10">
-        Building clean digital experiences.<br class="hidden sm:block">
-        Developer • Designer • Creator
-      </p>
+  <!-- HERO -->
+  <section class="relative min-h-screen flex flex-col justify-between pt-20 pb-16 overflow-hidden" id="hero">
+    
+    <!-- Background Animation (hidden at first) -->
+    <video 
+      id="heroVideo"
+      class="hero-animation"
+      src="animation.mp4"
+      muted
+      loop
+      playsinline
+      preload="auto"
+    ></video>
+
+    <!-- Top buttons (moved up) -->
+    <div class="relative z-10 max-w-5xl mx-auto px-5 w-full pt-8">
       <div class="flex flex-wrap gap-4">
         <a href="#work" class="px-7 py-3.5 bg-white text-dark font-semibold rounded-full hover:bg-zinc-200 transition">View Work</a>
         <a href="#contact" class="px-7 py-3.5 border border-white/20 rounded-full hover:border-white hover:text-white transition">Get in touch</a>
+      </div>
+    </div>
+
+    <!-- Introduction (appears after click/scroll in lower middle) -->
+    <div class="relative z-10 max-w-5xl mx-auto px-5 w-full flex-1 flex items-end pb-20">
+      <div class="hero-content" id="heroContent">
+        <h1 class="font-display text-5xl sm:text-7xl font-bold text-white mb-6">TWO9</h1>
+        
+        <div class="flex items-center gap-4">
+          <!-- X Button -->
+          <a href="https://x.com/yourusername" target="_blank" class="social-btn">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+
+          <!-- Telegram Button -->
+          <a href="https://t.me/yourusername" target="_blank" class="social-btn">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- STACKED WORK -->
   <section id="work">
-    <div class="max-w-5xl mx-auto px-5 pt-20 pb-8">
+    <div class="max-w-5xl mx-auto px-5 pt-16 pb-8">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">Selected Work</h2>
       <p class="text-zinc-500 text-sm">Scroll to stack • Tap a card for RGB glow</p>
     </div>
@@ -233,8 +311,12 @@
       <div class="stack-sticky">
         <div class="stack-cards" id="stackCards">
 
-          <div class="stack-card" data-index="0">
-            <div class="aspect-video bg-zinc-900 rounded-xl mb-5 flex items-center justify-center text-zinc-600 text-sm">Project Image 01</div>
+          <!-- Card 1 -->
+          <a href="https://x.com/yourusername/status/YOUR_POST_ID_1" target="_blank" class="stack-card" data-index="0">
+            <div class="aspect-video bg-zinc-900 rounded-xl mb-5 overflow-hidden">
+              <img src="card1.jpg" alt="Project 1" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              <div class="w-full h-full flex items-center justify-center text-zinc-600 text-sm">card1.jpg</div>
+            </div>
             <h3 class="text-2xl font-semibold text-white mb-2">Project One</h3>
             <p class="text-zinc-400 text-sm mb-5 flex-1">A clean and modern web application focused on performance and beautiful interactions.</p>
             <div class="flex flex-wrap gap-2 text-xs">
@@ -242,10 +324,14 @@
               <span class="px-2.5 py-1 bg-white/5 rounded-full">Tailwind</span>
               <span class="px-2.5 py-1 bg-white/5 rounded-full">Next.js</span>
             </div>
-          </div>
+          </a>
 
-          <div class="stack-card" data-index="1">
-            <div class="aspect-video bg-zinc-900 rounded-xl mb-5 flex items-center justify-center text-zinc-600 text-sm">Project Image 02</div>
+          <!-- Card 2 -->
+          <a href="https://x.com/yourusername/status/YOUR_POST_ID_2" target="_blank" class="stack-card" data-index="1">
+            <div class="aspect-video bg-zinc-900 rounded-xl mb-5 overflow-hidden">
+              <img src="card2.jpg" alt="Project 2" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              <div class="w-full h-full flex items-center justify-center text-zinc-600 text-sm">card2.jpg</div>
+            </div>
             <h3 class="text-2xl font-semibold text-white mb-2">Project Two</h3>
             <p class="text-zinc-400 text-sm mb-5 flex-1">Full-stack platform with real-time features and a refined user experience.</p>
             <div class="flex flex-wrap gap-2 text-xs">
@@ -253,27 +339,35 @@
               <span class="px-2.5 py-1 bg-white/5 rounded-full">Node</span>
               <span class="px-2.5 py-1 bg-white/5 rounded-full">Postgres</span>
             </div>
-          </div>
+          </a>
 
-          <div class="stack-card" data-index="2">
-            <div class="aspect-video bg-zinc-900 rounded-xl mb-5 flex items-center justify-center text-zinc-600 text-sm">Project Image 03</div>
+          <!-- Card 3 -->
+          <a href="https://x.com/yourusername/status/YOUR_POST_ID_3" target="_blank" class="stack-card" data-index="2">
+            <div class="aspect-video bg-zinc-900 rounded-xl mb-5 overflow-hidden">
+              <img src="card3.jpg" alt="Project 3" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              <div class="w-full h-full flex items-center justify-center text-zinc-600 text-sm">card3.jpg</div>
+            </div>
             <h3 class="text-2xl font-semibold text-white mb-2">Project Three</h3>
             <p class="text-zinc-400 text-sm mb-5 flex-1">Experimental interface exploring motion, 3D and creative coding.</p>
             <div class="flex flex-wrap gap-2 text-xs">
               <span class="px-2.5 py-1 bg-white/5 rounded-full">Three.js</span>
               <span class="px-2.5 py-1 bg-white/5 rounded-full">Framer Motion</span>
             </div>
-          </div>
+          </a>
 
-          <div class="stack-card" data-index="3">
-            <div class="aspect-video bg-zinc-900 rounded-xl mb-5 flex items-center justify-center text-zinc-600 text-sm">Project Image 04</div>
+          <!-- Card 4 -->
+          <a href="https://x.com/yourusername/status/YOUR_POST_ID_4" target="_blank" class="stack-card" data-index="3">
+            <div class="aspect-video bg-zinc-900 rounded-xl mb-5 overflow-hidden">
+              <img src="card4.jpg" alt="Project 4" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              <div class="w-full h-full flex items-center justify-center text-zinc-600 text-sm">card4.jpg</div>
+            </div>
             <h3 class="text-2xl font-semibold text-white mb-2">Project Four</h3>
             <p class="text-zinc-400 text-sm mb-5 flex-1">AI-powered tool that turns ideas into production-ready interfaces.</p>
             <div class="flex flex-wrap gap-2 text-xs">
               <span class="px-2.5 py-1 bg-white/5 rounded-full">Python</span>
               <span class="px-2.5 py-1 bg-white/5 rounded-full">AI</span>
             </div>
-          </div>
+          </a>
 
         </div>
       </div>
@@ -325,8 +419,8 @@
       <p class="text-zinc-400 mb-10 max-w-md mx-auto">Have a project in mind or just want to say hi?</p>
       <a href="mailto:hello@two9.dev" class="inline-flex px-8 py-4 bg-white text-dark font-semibold rounded-full hover:bg-zinc-200 transition">hello@two9.dev</a>
       <div class="flex justify-center gap-8 mt-12 text-sm">
-        <a href="#" class="hover:text-white transition">GitHub</a>
-        <a href="#" class="hover:text-white transition">Twitter / X</a>
+        <a href="https://github.com/two9-29" class="hover:text-white transition">GitHub</a>
+        <a href="https://x.com/yourusername" class="hover:text-white transition">Twitter / X</a>
         <a href="#" class="hover:text-white transition">LinkedIn</a>
       </div>
     </div>
@@ -343,16 +437,40 @@
     menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // RGB Glow
+    // ===== HERO INTERACTION =====
+    const heroVideo = document.getElementById('heroVideo');
+    const heroContent = document.getElementById('heroContent');
+    let heroRevealed = false;
+
+    function revealHero() {
+      if (heroRevealed) return;
+      heroRevealed = true;
+
+      heroVideo.classList.add('visible');
+      heroVideo.play().catch(() => {});
+
+      setTimeout(() => {
+        heroContent.classList.add('visible');
+      }, 400);
+    }
+
+    // Reveal on click or first scroll
+    document.addEventListener('click', revealHero, { once: true });
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) revealHero();
+    }, { passive: true });
+
+    // ===== RGB GLOW =====
     const cards = document.querySelectorAll('.stack-card');
     cards.forEach(card => {
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (e) => {
+        // Allow the link to work, but still show RGB
         cards.forEach(c => c.classList.remove('rgb-active'));
         card.classList.add('rgb-active');
       });
     });
 
-    // Stacked Cards (more aggressive movement)
+    // ===== STACKED CARDS =====
     const container = document.getElementById('stackContainer');
     const totalCards = cards.length;
     let currentFront = 0;
@@ -373,13 +491,11 @@
         let p = Math.min(Math.max(cardProgress, -1), 1);
 
         if (p <= 0) {
-          // Coming up - more aggressive
           const translateY = p * 140;
           const scale = 1 + p * 0.08;
           card.style.transform = `translateY(${translateY}px) scale(${Math.max(scale, 0.88)})`;
           card.style.opacity = Math.max(1 + p * 0.4, 0.35);
         } else {
-          // Going away - more aggressive
           const translateY = -p * 70;
           const scale = 1 - p * 0.12;
           card.style.transform = `translateY(${translateY}px) scale(${scale})`;
@@ -393,7 +509,7 @@
     window.addEventListener('resize', updateStack);
     updateStack();
 
-    // Super aggressive reveal for About + Contact + TV
+    // ===== AGGRESSIVE REVEAL =====
     let lastScrollY = window.scrollY;
 
     function createAggressiveObserver(element) {
@@ -422,18 +538,6 @@
       }, { threshold: 0.15 });
     }
 
-    // Apply to elements
     const tvWrapper = document.getElementById('tvWrapper');
     const aboutContent = document.getElementById('aboutContent');
-    const contactContent = document.getElementById('contactContent');
-
-    createAggressiveObserver(tvWrapper).observe(tvWrapper);
-    createAggressiveObserver(aboutContent).observe(aboutContent);
-    createAggressiveObserver(contactContent).observe(contactContent);
-
-    window.addEventListener('scroll', () => {
-      lastScrollY = window.scrollY;
-    }, { passive: true });
-  </script>
-</body>
-</html>
+    const contactCo
