@@ -319,7 +319,7 @@
   <!-- HERO -->
   <section class="relative min-h-screen flex flex-col max-w-5xl mx-auto px-5 pt-24 pb-10">
 
-    <!-- Video frame (hidden until interaction) -->
+    <!-- Video frame -->
     <div class="hero-frame">
       <video id="heroVideo" class="hero-video" muted loop playsinline preload="auto">
         <source src="animation.mp4" type="video/mp4">
@@ -480,36 +480,34 @@
       } catch (err) {}
     });
 
-    // Welcome screen: dismissed by the first click, tap, scroll, wheel, or key press.
-    // Hidden with display:none from JavaScript, so no CSS can keep it on screen.
+    // Hero: video and name/buttons are shown from the start, behind the welcome screen
     const intro = document.getElementById('intro');
     const heroVideo = document.getElementById('heroVideo');
-    let revealed = false;
+    heroVideo.muted = true;
 
+    heroVideo.addEventListener('error', () => {
+      console.error('Video failed to load:', heroVideo.error, heroVideo.currentSrc);
+    });
+
+    heroVideo.classList.add('visible');
+    const playPromise = heroVideo.play();
+    if (playPromise && playPromise.catch) {
+      playPromise.catch(err => console.error('Play blocked or failed:', err));
+    }
+    document.querySelectorAll('.hero-content').forEach(el => el.classList.add('visible'));
+
+    // Welcome screen: the first click, tap, scroll, wheel or key press hides it
+    let dismissed = false;
     function dismissIntro() {
-      if (revealed) return;
-      revealed = true;
-
+      if (dismissed) return;
+      dismissed = true;
       intro.style.display = 'none';
-
-      // Show the hero
-      heroVideo.classList.add('visible');
-      const playPromise = heroVideo.play();
-      if (playPromise && playPromise.catch) {
-        playPromise.catch(err => console.error('Play blocked or failed:', err));
-      }
-      document.querySelectorAll('.hero-content').forEach(el => el.classList.add('visible'));
     }
 
     intro.addEventListener('click', dismissIntro);
     intro.addEventListener('touchstart', dismissIntro, { passive: true });
     ['click', 'wheel', 'touchmove', 'keydown', 'scroll', 'pointerdown'].forEach(evt => {
       window.addEventListener(evt, dismissIntro, { passive: true });
-    });
-
-    heroVideo.muted = true;
-    heroVideo.addEventListener('error', () => {
-      console.error('Video failed to load:', heroVideo.error, heroVideo.currentSrc);
     });
 
     // Stacked cards
@@ -519,4 +517,8 @@
     cards.forEach(card => {
       card.addEventListener('click', () => {
         cards.forEach(c => c.classList.remove('rgb-active'));
-        card.classList.a
+        card.classList.add('rgb-active');
+      });
+    });
+
+    function updateStac
