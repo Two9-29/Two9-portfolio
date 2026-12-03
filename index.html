@@ -72,6 +72,15 @@
       overflow: hidden;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
+      /* After the welcome text finishes (3.5s), the blur and dark layer fade away */
+      animation: introClear 0.8s ease 3.5s forwards;
+    }
+    @keyframes introClear {
+      to {
+        background: rgba(9, 9, 11, 0);
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+      }
     }
 
     /* Welcome fades in with blur, then dissolves away */
@@ -263,7 +272,7 @@
 </head>
 <body class="font-sans text-zinc-300 antialiased">
 
-  <!-- Welcome screen. Any click, tap, scroll, wheel or key press dismisses it. -->
+  <!-- Welcome screen. The blur clears after the text, and any click, tap, scroll or key press dismisses it. -->
   <div id="intro" class="intro">
     <p class="intro-welcome">Welcome</p>
   </div>
@@ -494,7 +503,7 @@
 
     intro.addEventListener('click', dismissIntro);
     intro.addEventListener('touchstart', dismissIntro, { passive: true });
-    ['wheel', 'touchmove', 'keydown', 'scroll', 'pointerdown'].forEach(evt => {
+    ['click', 'wheel', 'touchmove', 'keydown', 'scroll', 'pointerdown'].forEach(evt => {
       window.addEventListener(evt, dismissIntro, { passive: true });
     });
 
@@ -510,14 +519,4 @@
     cards.forEach(card => {
       card.addEventListener('click', () => {
         cards.forEach(c => c.classList.remove('rgb-active'));
-        card.classList.add('rgb-active');
-      });
-    });
-
-    function updateStack() {
-      const rect = container.getBoundingClientRect();
-      const progress = Math.min(Math.max(-rect.top / (container.offsetHeight - window.innerHeight), 0), 1);
-      const total = cards.length;
-
-      cards.forEach((card, i) => {
-        const p = Math.min(Math.max(progress * (tot
+        card.classList.a
