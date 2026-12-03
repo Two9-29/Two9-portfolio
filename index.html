@@ -70,12 +70,16 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       overflow: hidden;
+      cursor: pointer;
       transition: opacity 0.9s ease, visibility 0.9s ease;
     }
     .intro.hide {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+    .intro.gone {
+      display: none;
     }
 
     /* Step 1: Welcome fades in with blur, then dissolves away */
@@ -544,6 +548,4 @@
     function applyTheme(isLight) {
       document.documentElement.classList.toggle('light', isLight);
       // Night mode (dark): show sun, tap for day
-      // Day mode (light): show moon, tap for night
-      sunIcon.style.display = isLight ? 'none' : 'block';
-      mo
+      // Day mode (light): show moon, tap for nigh
