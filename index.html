@@ -61,7 +61,7 @@
       height: 18px;
     }
 
-    /* ===== Intro screen: welcome + swinging "Scroll down", dismissed on first click/scroll ===== */
+    /* ===== Welcome screen: dismissed on first click/scroll ===== */
     .intro {
       position: fixed;
       inset: 0;
@@ -74,7 +74,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Step 1: Welcome fades in with blur, then dissolves away */
+    /* Welcome fades in with blur, then dissolves away */
     .intro-welcome {
       position: absolute;
       top: 50%;
@@ -95,81 +95,6 @@
       30%  { opacity: 1; filter: blur(0);    transform: translate(-50%, -50%); }
       65%  { opacity: 1; filter: blur(0);    transform: translate(-50%, -50%); }
       100% { opacity: 0; filter: blur(10px); transform: translate(-50%, -50%) translateY(-20px); }
-    }
-
-    /* Step 2: "Scroll down" hangs from a string like a hanging scale */
-    .intro-hang {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      opacity: 0;
-      animation: hangIn 0.6s ease 3.5s forwards;
-    }
-    @keyframes hangIn {
-      to { opacity: 1; }
-    }
-
-    .intro-anchor {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.5);
-    }
-
-    /* The string lowers from the anchor, then the hanger sways sideways gently */
-    .intro-swing {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform-origin: top center;
-      animation: swing 4.2s ease-in-out 4.1s infinite;
-    }
-    /* Small, uneven sideways sway: stays close to center like a settling scale */
-    @keyframes swing {
-      0%   { transform: rotate(0deg); }
-      20%  { transform: rotate(2.2deg); }
-      40%  { transform: rotate(-1.4deg); }
-      60%  { transform: rotate(1deg); }
-      80%  { transform: rotate(-0.5deg); }
-      100% { transform: rotate(0deg); }
-    }
-
-    .intro-string {
-      width: 1px;
-      height: 0;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.7), rgba(255,255,255,0.25));
-      animation: lowerString 1.2s ease-out 3.5s forwards;
-    }
-    @keyframes lowerString {
-      to { height: 28vh; }
-    }
-
-    .intro-pill {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.7rem 1.4rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 0.7rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.8);
-      white-space: nowrap;
-    }
-    .intro-pill svg {
-      width: 12px;
-      height: 12px;
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.8);
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
     }
 
     /* ===== Hero ===== */
@@ -338,20 +263,9 @@
 </head>
 <body class="font-sans text-zinc-300 antialiased">
 
-  <!-- Intro screen: welcome, then a swinging "Scroll down". Any click/tap dismisses it. -->
+  <!-- Welcome screen. Any click, tap, scroll, wheel or key press dismisses it. -->
   <div id="intro" class="intro">
     <p class="intro-welcome">Welcome</p>
-
-    <div class="intro-hang">
-      <div class="intro-anchor"></div>
-      <div class="intro-swing">
-        <div class="intro-string"></div>
-        <div class="intro-pill">
-          <span>Scroll down</span>
-          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- Navbar -->
@@ -543,4 +457,67 @@
       // Day mode (light): show moon, tap for night
       sunIcon.style.display = isLight ? 'none' : 'block';
       moonIcon.style.display = isLight ? 'block' : 'none';
-   
+      themeBtn.setAttribute('aria-label', isLight ? 'Switch to night mode' : 'Switch to day mode');
+    }
+
+    applyTheme(document.documentElement.classList.contains('light'));
+
+    themeBtn.addEventListener('click', (e) => {
+      e.stopPropagation(); // the theme button should not also dismiss the welcome screen
+      const isLight = !document.documentElement.classList.contains('light');
+      applyTheme(isLight);
+      try {
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      } catch (err) {}
+    });
+
+    // Welcome screen: dismissed by the first click, tap, scroll, wheel, or key press.
+    // Hidden with display:none from JavaScript, so no CSS can keep it on screen.
+    const intro = document.getElementById('intro');
+    const heroVideo = document.getElementById('heroVideo');
+    let revealed = false;
+
+    function dismissIntro() {
+      if (revealed) return;
+      revealed = true;
+
+      intro.style.display = 'none';
+
+      // Show the hero
+      heroVideo.classList.add('visible');
+      const playPromise = heroVideo.play();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(err => console.error('Play blocked or failed:', err));
+      }
+      document.querySelectorAll('.hero-content').forEach(el => el.classList.add('visible'));
+    }
+
+    intro.addEventListener('click', dismissIntro);
+    intro.addEventListener('touchstart', dismissIntro, { passive: true });
+    ['wheel', 'touchmove', 'keydown', 'scroll', 'pointerdown'].forEach(evt => {
+      window.addEventListener(evt, dismissIntro, { passive: true });
+    });
+
+    heroVideo.muted = true;
+    heroVideo.addEventListener('error', () => {
+      console.error('Video failed to load:', heroVideo.error, heroVideo.currentSrc);
+    });
+
+    // Stacked cards
+    const cards = document.querySelectorAll('.stack-card');
+    const container = document.getElementById('stackContainer');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('rgb-active'));
+        card.classList.add('rgb-active');
+      });
+    });
+
+    function updateStack() {
+      const rect = container.getBoundingClientRect();
+      const progress = Math.min(Math.max(-rect.top / (container.offsetHeight - window.innerHeight), 0), 1);
+      const total = cards.length;
+
+      cards.forEach((card, i) => {
+        const p = Math.min(Math.max(progress * (tot
