@@ -61,7 +61,7 @@
       height: 18px;
     }
 
-    /* ===== Intro screen: one screen, shown until first click/scroll ===== */
+    /* ===== Intro screen: welcome + swinging "Scroll down", dismissed on first click/scroll ===== */
     .intro {
       position: fixed;
       inset: 0;
@@ -338,8 +338,8 @@
 </head>
 <body class="font-sans text-zinc-300 antialiased">
 
-  <!-- Intro screen: any tap or click on it dismisses it -->
-  <div id="intro" class="intro" onclick="dismissIntro()" ontouchstart="dismissIntro()">
+  <!-- Intro screen: welcome, then a swinging "Scroll down". Any click/tap dismisses it. -->
+  <div id="intro" class="intro">
     <p class="intro-welcome">Welcome</p>
 
     <div class="intro-hang">
