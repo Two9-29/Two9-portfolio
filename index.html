@@ -71,15 +71,7 @@
       -webkit-backdrop-filter: blur(18px);
       overflow: hidden;
       cursor: pointer;
-      transition: opacity 0.9s ease, visibility 0.9s ease;
-    }
-    .intro.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .intro.gone {
-      display: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* Step 1: Welcome fades in with blur, then dissolves away */
@@ -346,8 +338,8 @@
 </head>
 <body class="font-sans text-zinc-300 antialiased">
 
-  <!-- Intro screen: one screen with Welcome, then a gently swaying "Scroll down" -->
-  <div id="intro" class="intro">
+  <!-- Intro screen: any tap or click on it dismisses it -->
+  <div id="intro" class="intro" onclick="dismissIntro()" ontouchstart="dismissIntro()">
     <p class="intro-welcome">Welcome</p>
 
     <div class="intro-hang">
@@ -548,4 +540,7 @@
     function applyTheme(isLight) {
       document.documentElement.classList.toggle('light', isLight);
       // Night mode (dark): show sun, tap for day
-      // Day mode (light): show moon, tap for nigh
+      // Day mode (light): show moon, tap for night
+      sunIcon.style.display = isLight ? 'none' : 'block';
+      moonIcon.style.display = isLight ? 'block' : 'none';
+   
