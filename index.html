@@ -101,7 +101,7 @@
       100% { opacity: 0; filter: blur(10px); transform: translate(-50%, -50%) translateY(-20px); }
     }
 
-    /* Step 2: "Scroll down" hangs from a string at the top of the screen */
+    /* Step 2: "Scroll down" hangs from a string like a hanging scale */
     .intro-hang {
       position: absolute;
       top: 0;
@@ -124,19 +124,21 @@
       background: rgba(255, 255, 255, 0.5);
     }
 
-    /* The string lowers from the anchor, then the whole hanger swings */
+    /* The string lowers from the anchor, then the hanger sways sideways gently */
     .intro-swing {
       display: flex;
       flex-direction: column;
       align-items: center;
       transform-origin: top center;
-      animation: swing 2.8s ease-in-out 4.1s infinite;
+      animation: swing 4.2s ease-in-out 4.1s infinite;
     }
+    /* Small, uneven sideways sway: stays close to center like a settling scale */
     @keyframes swing {
       0%   { transform: rotate(0deg); }
-      25%  { transform: rotate(7deg); }
-      50%  { transform: rotate(-5deg); }
-      75%  { transform: rotate(3deg); }
+      20%  { transform: rotate(2.2deg); }
+      40%  { transform: rotate(-1.4deg); }
+      60%  { transform: rotate(1deg); }
+      80%  { transform: rotate(-0.5deg); }
       100% { transform: rotate(0deg); }
     }
 
@@ -147,7 +149,7 @@
       animation: lowerString 1.2s ease-out 3.5s forwards;
     }
     @keyframes lowerString {
-      to { height: 38vh; }
+      to { height: 28vh; }
     }
 
     .intro-pill {
@@ -340,7 +342,7 @@
 </head>
 <body class="font-sans text-zinc-300 antialiased">
 
-  <!-- Intro screen: one screen with Welcome, then a swinging "Scroll down" -->
+  <!-- Intro screen: one screen with Welcome, then a gently swaying "Scroll down" -->
   <div id="intro" class="intro">
     <p class="intro-welcome">Welcome</p>
 
@@ -544,5 +546,4 @@
       // Night mode (dark): show sun, tap for day
       // Day mode (light): show moon, tap for night
       sunIcon.style.display = isLight ? 'none' : 'block';
-      moonIcon.style.display = isLight ? 'block' : 'none';
-      themeBtn.setAttribute('aria-label', isLight ? 'Switch to night mode' : 'Switch to da
+      mo
